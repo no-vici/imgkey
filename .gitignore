@@ -1,0 +1,8 @@
+.antigravity/
+/target/
+*.log
+*.tuc
+*.pfg
+*.gz
+*.txt
+m_k_i_v_*

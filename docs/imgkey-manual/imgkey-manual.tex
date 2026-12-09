@@ -1,0 +1,121 @@
+\setuppapersize[A4]
+\setuplayout[
+  location=middle,
+  width=middle,
+  height=middle,
+  topspace=0.95cm,
+  bottomspace=1.5cm,
+  header=0.6cm,
+  headerdistance=1.0cm
+]
+
+\setupbodyfont[pagella, 11pt]
+\setuphead[section][style=\bfa]
+\setuphead[title][align=middle]
+\setupitemize[each][indentnext=no]
+
+\setupinteraction[
+  state=start,
+  title={Imgkey Manual},
+  subtitle={Zero-bloat, Vim-modal, multi-threaded preloading image viewer (Version 0.1.0)},
+  author={Imgkey Contributors},
+  subject={User manual and keyboard shortcut reference for the Imgkey image viewer},
+  keyword={Imgkey, Rust, image viewer, Vim, Wayland, X11, keyboard shortcuts, manual},
+]
+
+\placebookmarks[section,subsection]
+\setupinteractionscreen[option=bookmark]
+
+\usemodule[tikz]
+\usetikzlibrary[backgrounds,calc]
+
+\def\keystroke#1{%
+  \starttikzpicture[baseline=(key.base), very thin, line cap=round, black, rounded corners=0pt]%
+    \node [draw, fill=white, fill opacity=1, rectangle, rounded corners=2pt, inner sep=1pt, minimum width=1.2em, font=\ss\tfx] (key) {#1\strut};
+    \startscope[on background layer]
+      \draw [rounded corners=1pt, fill=white] ($ (key.north west) + (-2pt, 2pt) $) rectangle ($ (key.south east) + (2pt, -2pt) $);
+      \fill [gray!60] ($ (key.south west) + (2pt, 0.1pt) $) -- ($ (key.south west) + (-1pt, -2pt) $)
+                  -- ($ (key.south east) + (1pt, -2pt) $)  -- ($ (key.south east) + (-2pt, 0.1pt) $) -- cycle;
+      \fill [gray!60] ($ (key.south east) + (-0.1pt, 2pt) $) -- ($ (key.south east) + (2pt, -1pt) $)
+                  -- ($ (key.north east) + (2pt, 1pt) $)    -- ($ (key.north east) + (-0.1pt, -2pt) $) -- cycle;
+    \stopscope
+    \draw ($ (key.north west) + (0.1pt, -2pt) $) -- ($ (key.north west) + (-2pt, 1pt) $);
+    \draw ($ (key.north west) + (2pt, -0.1pt) $) -- ($ (key.north west) + (-1pt, 2pt) $);
+    \draw ($ (key.north east) + (-0.1pt, -2pt) $) -- ($ (key.north east) + (2pt, 1pt) $);
+    \draw ($ (key.north east) + (-2pt, -0.1pt) $) -- ($ (key.north east) + (1pt, 2pt) $);
+    \draw ($ (key.south west) + (0.1pt, 2pt) $) -- ($ (key.south west) + (-2pt, -1pt) $);
+    \draw ($ (key.south west) + (2pt, 0.1pt) $) -- ($ (key.south west) + (-1pt, -2pt) $);
+    \draw ($ (key.south east) + (-0.1pt, 2pt) $) -- ($ (key.south east) + (2pt, -1pt) $);
+    \draw ($ (key.south east) + (-2pt, 0.1pt) $) -- ($ (key.south east) + (-1pt, -2pt) $);
+  \stoptikzpicture%
+}
+
+\def\pagenum#1{%
+  \keystroke{#1}%
+}
+\setuppagenumbering[state=start, location={header,middle}, command=\pagenum]
+
+\starttext
+
+\startalignment[middle]
+  \title{Imgkey Manual}
+  {\tfa Zero-bloat, Vim-modal, multi-threaded preloading image viewer}\blank[small]
+  {\tfx Version 0.1.0}
+\stopalignment
+\blank[big]
+
+\section{Overview}
+{\bf imgkey} is a fast, zero-bloat, keyboard-driven image viewer built in Rust with {\tt winit}, {\tt softbuffer}, and SIMD-accelerated {\tt fast\_image\_resize}. It is designed as the image-viewing companion for the {\tt -key} ecosystem ({\tt dirkey}, {\tt foliokey}, {\tt notekey}, {\tt pagekey}, {\tt clipkey}, {\tt launchkey}).
+
+\startitemize
+  \item {\bf Instant Startup:} Opens directly from terminal or {\tt dirkey} with no heavy GUI toolkit.
+  \item {\bf Sliding Window Preload:} Decodes {\tt [N-2 .. N+2]} in background worker threads with directional prefetching and bounded RAM usage.
+  \item {\bf EXIF Aware:} Automatically applies EXIF Orientation ({\tt 1..8}) and displays camera metadata on demand.
+  \item {\bf Natural Sorting:} Opening a single image scans its parent directory and sorts files naturally ({\tt 2.jpg < 10.jpg}).
+\stopitemize
+
+\section{Usage}
+\starttyping
+imgkey [PATH]
+\stoptyping
+If {\tt PATH} is omitted, {\tt imgkey} opens the current directory ({\tt .}). If {\tt PATH} is a file, it opens that file and loads all supported images ({\tt jpg}, {\tt png}, {\tt webp}, {\tt gif}, {\tt bmp}, {\tt tiff}) in the same directory.
+
+\section{Keyboard Shortcuts}
+
+\subsection{Navigation}
+\startitemize
+  \item \keystroke{l}, \keystroke{j}, \keystroke{Space}, \keystroke{Right} — Next image
+  \item \keystroke{h}, \keystroke{k}, \keystroke{Backspace}, \keystroke{Left} — Previous image
+  \item \keystroke{g} / \keystroke{G} — Jump to first / last image
+  \item \keystroke{n} or \keystroke{]} — Jump forward 10 images
+  \item \keystroke{p} or \keystroke{[} — Jump backward 10 images
+\stopitemize
+
+\subsection{Zoom \& Pan}
+\startitemize
+  \item \keystroke{+} or \keystroke{=} — Zoom in
+  \item \keystroke{-} — Zoom out
+  \item \keystroke{0} or \keystroke{f} — Fit image to window (default)
+  \item \keystroke{1} or \keystroke{z} — Zoom to 1:1 (100\% original pixels)
+  \item \keystroke{H} \keystroke{J} \keystroke{K} \keystroke{L} or Left-Drag — Pan when zoomed
+  \item Mouse Wheel — Smooth zoom in/out
+\stopitemize
+
+\subsection{Transform, Metadata \& Actions}
+\startitemize
+  \item \keystroke{r} / \keystroke{R} — Rotate 90\textdegree{} clockwise / counter-clockwise
+  \item \keystroke{i} — Toggle EXIF \& metadata HUD
+  \item \keystroke{/} — Open fuzzy filename filter ({\tt nucleo-matcher}); \keystroke{Enter} to apply, \keystroke{Esc} to clear
+  \item \keystroke{m} — Mark / unmark current image
+  \item \keystroke{d} — Delete current image (moves to Trash via {\tt gio trash}; press \keystroke{y} to confirm)
+  \item \keystroke{y} — Yank (copy) current file path to clipboard ({\tt wl-copy} / {\tt xclip})
+  \item \keystroke{q} or \keystroke{Esc} — Quit
+\stopitemize
+
+\section{Setting as Default Viewer on Manjaro Sway}
+After installing with {\tt ./scripts/arch-install.sh}, {\tt imgkey.desktop} is installed to {\tt /usr/share/applications/imgkey.desktop}. Run:
+\starttyping
+xdg-mime default imgkey.desktop image/jpeg image/png image/webp image/gif image/bmp image/tiff
+\stoptyping
+
+\stoptext

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=imgkey
+GenericName=Image Viewer
+Comment=Zero-bloat, Vim-modal, multi-threaded preloading image viewer
+Exec=imgkey %f
+Terminal=false
+Categories=Graphics;Viewer;
+MimeType=image/jpeg;image/png;image/webp;image/gif;image/bmp;image/tiff;

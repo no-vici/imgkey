@@ -1,0 +1,23 @@
+[package]
+name = "imgkey"
+version = "0.1.0"
+edition = "2026"
+description = "Zero-bloat, Vim-modal, multi-threaded preloading image viewer"
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+winit = "0.30"
+softbuffer = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+fast_image_resize = "5.0"
+kamadak-exif = "0.5"
+natord = "1.0"
+nucleo-matcher = "0.3"
+clap = { version = "4.5", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
