@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/imgkey.svg" width="96" alt="imgkey logo">
+</p>
+
 # imgkey
 
 Zero-bloat, Vim-modal, multi-threaded preloading image viewer for the `-key` ecosystem (`dirkey`, `foliokey`, `notekey`, `pagekey`, `clipkey`).
